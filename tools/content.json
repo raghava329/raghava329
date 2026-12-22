@@ -2,27 +2,34 @@
  "site": {
   "name": "Chittanoor Sri Raghava",
   "title": "Chittanoor Sri Raghava | Portfolio",
-  "tagline": "B.Tech, Civil and Infrastructure Engineering, Indian Institute of Technology, Jodhpur",
-  "cpi": "8.26",
-  "nav": [
-   "About",
-   "Projects",
-   "Leadership",
-   "Skills",
-   "Contact"
-  ]
+  "tagline": "Civil and Infrastructure Engineering, Indian Institute of Technology, Jodhpur"
  },
- "about": {
-  "text": "I am a third-year Civil and Infrastructure Engineering student at IIT Jodhpur. My work so far is in structural analysis and finite element modelling of steel structures, and in simple dynamic models of folding and vibrating systems. I like to set a problem up by hand, check the code against hand calculations, and then use it on the harder cases. I led the chassis team of an SAE SUPRA Formula Student car, and I head the Space Tech and Astronomy Club (Nexus) at IIT Jodhpur.",
-  "interests": [
-   "Structural analysis and finite element modelling",
-   "Steel structures and space frames",
-   "Deployable and lightweight structures for aerospace use",
-   "Structural dynamics and vibration",
-   "Numerical methods for engineering problems",
-   "Vehicle and space technology, through club work"
-  ]
- },
+ "about": [
+  "I am a third-year Civil and Infrastructure Engineering student at IIT Jodhpur, interested in structural analysis and the finite element modelling of steel structures.",
+  "I also build simple dynamic models of folding and vibrating systems, and I like to derive a problem by hand and check my code against it before trusting the results.",
+  "I head the Space Tech and Astronomy Club (Nexus) and led the chassis team of our SAE SUPRA Formula Student car."
+ ],
+ "education": [
+  {
+   "school": "Indian Institute of Technology, Jodhpur",
+   "degree": "B.Tech, Civil and Infrastructure Engineering",
+   "year": "2024 - 2028",
+   "score": "CGPA 8.26",
+   "main": true
+  },
+  {
+   "school": "Narayana Junior College",
+   "degree": "Class XII (MPC)",
+   "year": "2024",
+   "score": "97.8%"
+  },
+  {
+   "school": "Bhashyam Blooms, Maheshwaram",
+   "degree": "Class X (CBSE)",
+   "year": "2022",
+   "score": "94.78%"
+  }
+ ],
  "projects": [
   {
    "id": "supra",
@@ -34,32 +41,19 @@
     "SpaceClaim",
     "ANSYS Mechanical"
    ],
-   "summary": "I led the 5-member chassis team inside the 25-member vehicle development team, and designed the space frame to SAE SUPRA rules.",
-   "bullets": [
-    "Led design reviews, task allocation, documentation, the bill of materials and subsystem reports.",
-    "Designed a 52 kg AISI 1020 space frame (76 members, 25.4 x 2.5 mm tube, 2.5 m long, 1.6 m wheelbase), including the roll hoop geometry.",
-    "Placed 16 double-wishbone suspension hardpoints, 4 per wheel.",
+   "summary": "Led the five-member chassis team of an SAE SUPRA Formula Student car and designed its 52 kg AISI 1020 space frame, including the suspension mounting points and a finite element beam model.",
+   "intro": [
+    "Team Racers IITJ builds a single-seat Formula Student car for the SAE SUPRA competition. I led the five-member chassis sub-system inside the 25-member vehicle development team, and was responsible for the frame design, the choice of material and the finite element model of the frame."
+   ],
+   "did": [
+    "Ran design reviews, allocated tasks, kept the documentation and prepared the bill of materials and subsystem reports.",
+    "Designed a 52 kg AISI 1020 space frame in SOLIDWORKS to SAE SUPRA rules: 76 members of 25.4 × 2.5 mm tube, 2.5 m long on a 1.6 m wheelbase, including the roll hoop geometry.",
+    "Placed the double-wishbone suspension mounting points (16 hardpoints, 4 per wheel).",
     "Compared AISI 1010, 1020, 1030 and 4130 on strength, weight, manufacturability and cost.",
-    "Built an ANSYS Mechanical beam model of the frame (3,902 elements, 7,754 nodes, 10 mm mesh)."
+    "Built an ANSYS Mechanical beam model of the frame in SpaceClaim, with 3,902 elements and 7,754 nodes on a 10 mm mesh."
    ],
    "media": [],
-   "note": "No photos yet. The owner will add real chassis photos through the editor.",
-   "cover": null,
-   "stats": [
-    [
-     "5",
-     "members in the chassis team I led"
-    ],
-    [
-     "52 kg",
-     "AISI 1020 space frame"
-    ],
-    [
-     "76",
-     "tube members"
-    ]
-   ],
-   "videos": []
+   "docs": []
   },
   {
    "id": "tower",
@@ -71,11 +65,15 @@
     "SpaceClaim",
     "SOLIDWORKS"
    ],
-   "summary": "A three-legged angle-steel tower, 45 m tall, 4.5 m wide at the base and 1.5 m at the top (18 panels), modelled as line elements with a fixed base. Wind loads were applied at six speeds in the worst-case direction. The scope is analysis only.",
-   "bullets": [
+   "summary": "Finite element analysis of a 45 m three-legged steel telecom tower under IS 875 wind loads, with base reactions checked against hand calculations within 0.06%.",
+   "intro": [
+    "The tower is a three-legged angle-steel structure, 45 m tall, 4.5 m wide at the base and 1.5 m at the top, built from 18 panels. The aim was to find how it responds to wind and to check the finite element model against hand calculations. The scope is analysis only, with a fixed base and the wind taken in the worst-case direction.",
+    "The tower was drawn in SOLIDWORKS, prepared in SpaceClaim and solved in ANSYS Mechanical as line elements. Wind force on each panel followed IS 875 (Part 3): the design wind speed with a height factor, the pressure from that speed, and a force coefficient from the solidity ratio of the panel. Six wind speeds were run, from 33 to 55 m/s, and gravity and antennas were added in the later cases."
+   ],
+   "did": [
     "FE and hand-calculated base reaction forces agree within 0.06% at every wind speed (88,284 N against 88,336 N at 55 m/s).",
-    "Base moment at 55 m/s: 1,785,680 N m from the exact loads against 1,784,788 N m by hand (within 0.05%); self-weight agrees within 0.01%.",
-    "Tip deflection, tower alone: 0.121 m at 33 m/s to 0.336 m at 55 m/s. Final case with antennas and gravity: 0.110 m to 0.305 m.",
+    "Base moment at 55 m/s is 1,785,680 N·m from the exact loads against 1,784,788 N·m by hand (within 0.05%); self-weight agrees within 0.01%.",
+    "Tip deflection of the tower alone grows from 0.121 m at 33 m/s to 0.336 m at 55 m/s. With antennas and gravity the final case gives 0.110 m to 0.305 m.",
     "Antennas were modelled as thin circular plates."
    ],
    "table": {
@@ -140,146 +138,195 @@
      "alt": "Deformed shape under wind load"
     }
    ],
-   "cover": "images/tower/deformed_shape.png",
-   "stats": [
-    [
-     "45 m",
-     "three-legged steel tower"
-    ],
-    [
-     "0.06%",
-     "largest FE against hand difference in base reaction"
-    ],
-    [
-     "6",
-     "wind speeds, 33 to 55 m/s"
-    ]
-   ],
-   "videos": []
+   "docs": []
   },
   {
    "id": "miura",
    "title": "Dynamics of Miura-ori Deployable Structures",
-   "role": "2x2, 3x3 and n x n sheets",
-   "dates": "Aug. 2026 - Nov. 2026",
-   "tools": [
-    "Python",
-    "Analytical modelling"
-   ],
-   "summary": "Miura-ori is a folding pattern used for deployable structures such as solar arrays. Rigid parallelogram panels (alpha = 70 deg, a = 100 mm, b = 60 mm, 2.5 g each) are joined by creases that act as torsional springs. The sheet has one degree of freedom, so a single fold angle q describes the whole motion.",
-   "bullets": [
-    "Derived by hand the closure condition tan(gamma/2) = cos(alpha) tan(q/2), checked on the full rotation-matrix product (residual about 1e-12).",
-    "Derived the energy expressions V = 1/2 K n(n-1)(q^2 + gamma^2) and T = 1/2 I_eff q_dot^2, with a closed-form effective inertia for any n, checked against direct rigid-body kinematics for n = 2, 3 and 4.",
-    "Simulated impulse-driven folding of 2x2, 3x3, 4x4 and 6x6 sheets with a 0.02 s moment pulse and the top-right panel clamped. The fold-up period grows from 0.20 s (2x2) to 0.27, 0.36 and 0.54 s (6x6).",
-    "With semi-implicit integration the total energy after the push stays within 1.2% (2x2) and 0.2% (6x6) over 3 s."
-   ],
-   "media": [
-    {
-     "file": "images/miura/miura_6x6_fold_sequence.png",
-     "caption": "Fold sequence of a 6x6 sheet at q = 0, 40, 80, 120 and 160 degrees",
-     "alt": "Fold sequence of a 6x6 sheet at q = 0, 40, 80, 120 and 160 degrees"
-    },
-    {
-     "file": "images/miura/miura_q_vs_t_all.png",
-     "caption": "Fold angle against time for 2x2, 3x3, 4x4 and 6x6 sheets",
-     "alt": "Fold angle against time for 2x2, 3x3, 4x4 and 6x6 sheets"
-    },
-    {
-     "file": "images/miura/miura_energy_conservation.png",
-     "caption": "Total energy after the push, as a fraction of its value at the end of the push",
-     "alt": "Total energy after the push, as a fraction of its value at the end of the push"
-    },
-    {
-     "file": "images/miura/miura_inertia_vs_q.png",
-     "caption": "Effective inertia against fold angle",
-     "alt": "Effective inertia against fold angle"
-    }
-   ],
-   "videos": [
-    {
-     "file": "videos/miura_6x6_animation.mp4",
-     "caption": "6x6 sheet folding after a short moment pulse"
-    },
-    {
-     "file": "videos/miura_4x4_animation.mp4",
-     "caption": "4x4 sheet with panel labels"
-    }
-   ],
-   "cover": "images/miura/cover.png",
-   "stats": [
-    [
-     "1",
-     "degree of freedom per sheet"
-    ],
-    [
-     "160°",
-     "peak fold angle simulated"
-    ],
-    [
-     "0.20 to 0.54 s",
-     "fold-up period, 2×2 to 6×6"
-    ]
-   ]
-  },
-  {
-   "id": "ftcs",
-   "title": "FTCS Finite-Difference Solvers for Heat and Diffusion",
-   "role": "Explicit finite difference method",
+   "role": "Analytical modelling and simulation, Python",
    "dates": "Aug. 2026 - Nov. 2026",
    "tools": [
     "Python",
     "NumPy",
     "Matplotlib"
    ],
-   "summary": "Eight one-dimensional cases were solved with the explicit Forward Time Central Space scheme and written up as two technical reports. Grid: L = 1 m, 1000 nodes, dt = 1e-5 s, diffusion number r = 0.0998 (limit 0.5).",
-   "bullets": [
-    "Five heat cases: pure diffusion, heat flux ends, linear convection, nonlinear convection, temperature-dependent resistance.",
-    "Three diffusion cases: pure diffusion, diffusion with decay, one-way coupling to the heat solution.",
-    "Stability limits were established for each case. The linear convection scheme is stable because its update coefficients stay positive (r >= c). The nonlinear convection case is stable only at about v = 0.025, roughly eighty times lower than the linear case.",
-    "Where an analytical solution exists the numerical result agrees to within 0.2% of the peak; the largest late-time difference is at the absorbing ends."
+   "summary": "One-degree-of-freedom dynamic models of folding Miura-ori sheets, derived by hand for 2×2, 3×3 and n×n sheets and simulated in Python.",
+   "intro": [
+    "Miura-ori is a folding pattern used for deployable structures such as solar arrays. Here the sheet is made of rigid parallelogram panels (α = 70°, a = 100 mm, b = 60 mm, 2.5 g each) joined by creases that act as torsional springs, so the whole sheet moves with a single fold angle q.",
+    "I derived the model by hand for 2×2, 3×3 and n×n sheets and simulated how each sheet folds after a short push on one edge."
+   ],
+   "did": [
+    "Derived the closure condition tan(γ/2) = cos α tan(q/2) and checked it on the full rotation-matrix product of a vertex (residual about 10<sup>-12</sup>).",
+    "Derived the energy expressions V = ½ K n(n−1)(q² + γ²) and T = ½ I<sub>eff</sub> q̇², with a closed-form effective inertia for any n, checked against direct rigid-body kinematics for n = 2, 3 and 4.",
+    "Simulated 2×2, 3×3, 4×4 and 6×6 sheets with a 0.02 s moment pulse, the top-right panel clamped and the push tuned to reach a peak fold angle of 160°. The fold-up period grows from 0.20 s (2×2) to 0.27, 0.36 and 0.54 s (6×6).",
+    "With semi-implicit integration the total energy after the push stays within 1.2% (2×2) and 0.2% (6×6) over 3 s."
    ],
    "media": [
     {
+     "file": "images/miura/cover.png",
+     "caption": "A 6×6 sheet part-way through folding",
+     "alt": "A 6×6 sheet part-way through folding"
+    },
+    {
+     "file": "images/miura/miura_6x6_fold_sequence.png",
+     "caption": "Fold sequence of a 6×6 sheet at q = 0, 40, 80, 120 and 160 degrees",
+     "alt": "Fold sequence of a 6×6 sheet at q = 0, 40, 80, 120 and 160 degrees"
+    },
+    {
+     "file": "images/miura/miura_q_vs_t_all.png",
+     "caption": "Fold angle against time for 2×2, 3×3, 4×4 and 6×6 sheets",
+     "alt": "Fold angle against time for 2×2, 3×3, 4×4 and 6×6 sheets"
+    },
+    {
+     "file": "images/miura/miura_energy_conservation.png",
+     "caption": "Total energy after the push, as a fraction of its value at the end of the push",
+     "alt": "Total energy after the push, as a fraction of its value at the end of the push"
+    }
+   ],
+   "docs": [
+    [
+     "Formulas, n×n",
+     "documents/miura_formulas_nxn.pdf"
+    ],
+    [
+     "Formulas, 2×2",
+     "documents/miura_formulas_2x2.pdf"
+    ],
+    [
+     "Formulas, 3×3",
+     "documents/miura_formulas_3x3.pdf"
+    ],
+    [
+     "Closure verification",
+     "documents/miura_closure_verification.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "heat",
+   "title": "Heat Equation Solver with the FTCS Method",
+   "role": "Technical report and Python solvers",
+   "dates": "Aug. 2026 - Nov. 2026",
+   "tools": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
+   ],
+   "summary": "Five one-dimensional heat conduction cases solved with the explicit FTCS scheme, adding boundary heat flux, convection and temperature-dependent resistance one step at a time.",
+   "intro": [
+    "Five one-dimensional heat conduction cases were solved with the explicit Forward Time Central Space scheme. The first is pure diffusion; each later case adds one physical effect: heat-flux boundaries, linear convection, nonlinear convection and a temperature-dependent resistance.",
+    "All cases share one grid (a 1 m rod, 1000 nodes, a time step of 10<sup>-5</sup> s and a diffusion number of 0.0998 against a limit of 0.5), so the effect of each change can be compared directly. The work is written up as a technical report."
+   ],
+   "did": [
+    "Pure diffusion is compared with the analytical solution and agrees to within 0.2% of the peak; the largest late-time difference is at the fixed-temperature ends, where the analytical solution assumes an infinite rod.",
+    "Linear convection is stable because the update coefficients stay positive (r ≥ c). The nonlinear case is stable only near a velocity of 0.025, about eighty times lower than the linear case.",
+    "The temperature-dependent resistance case was kept stable by limiting the peak temperature, with effective diffusion and convection numbers checked at the hottest point."
+   ],
+   "table": {
+    "header": [
+     "Case",
+     "Physics added"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pure diffusion, fixed-temperature ends, analytical comparison"
+     ],
+     [
+      "2",
+      "Prescribed heat flux at the ends"
+     ],
+     [
+      "3",
+      "Linear convection (Peclet number 200)"
+     ],
+     [
+      "4",
+      "Nonlinear convection, velocity times gradient squared"
+     ],
+     [
+      "5",
+      "Temperature-dependent resistance"
+     ]
+    ]
+   },
+   "media": [
+    {
      "file": "images/ftcs/h1_profiles.png",
-     "caption": "Heat Case 1: temperature profiles (solid numerical, dashed analytical)",
-     "alt": "Heat Case 1: temperature profiles (solid numerical, dashed analytical)"
+     "caption": "Case 1: temperature profiles (solid numerical, dashed analytical)",
+     "alt": "Case 1: temperature profiles (solid numerical, dashed analytical)"
     },
     {
      "file": "images/ftcs/h1_error.png",
-     "caption": "Heat Case 1: absolute error",
-     "alt": "Heat Case 1: absolute error"
-    },
-    {
-     "file": "images/ftcs/d2_profiles.png",
-     "caption": "Diffusion Case 2: concentration profiles with decay",
-     "alt": "Diffusion Case 2: concentration profiles with decay"
+     "caption": "Case 1: absolute error",
+     "alt": "Case 1: absolute error"
     },
     {
      "file": "images/ftcs/h3_surface.png",
-     "caption": "Heat Case 3: temperature surface with linear convection",
-     "alt": "Heat Case 3: temperature surface with linear convection"
+     "caption": "Case 3: temperature surface with linear convection",
+     "alt": "Case 3: temperature surface with linear convection"
+    },
+    {
+     "file": "images/ftcs/h5_profiles.png",
+     "caption": "Case 5: profiles with temperature-dependent resistance",
+     "alt": "Case 5: profiles with temperature-dependent resistance"
     }
    ],
-   "documents": [
-    "documents/HEAT_EQUATION_REPORT_corrected.pdf",
-    "documents/DIFFUSION_EQUATION_REPORT_corrected.pdf"
-   ],
-   "cover": "images/ftcs/h1_profiles.png",
-   "stats": [
+   "docs": [
     [
-     "8",
-     "one-dimensional cases"
-    ],
-    [
-     "0.2%",
-     "largest difference from analytical solutions"
-    ],
-    [
-     "2",
-     "technical reports"
+     "Heat equation report",
+     "documents/HEAT_EQUATION_REPORT_corrected.pdf"
     ]
+   ]
+  },
+  {
+   "id": "diffusion",
+   "title": "Diffusion Equation Solver with Decay and Thermal Coupling",
+   "role": "Technical report and Python solvers",
+   "dates": "Aug. 2026 - Nov. 2026",
+   "tools": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
    ],
-   "videos": []
+   "summary": "Three diffusion cases solved with the FTCS scheme: pure diffusion, diffusion with decay, and a one-way coupling to the heat solution.",
+   "intro": [
+    "Three one-dimensional diffusion cases were solved with the same explicit scheme: pure diffusion, diffusion with first-order decay, and a one-way coupled case in which the temperature from the heat solver acts as a source for the concentration.",
+    "Pure diffusion and decay have analytical solutions, and the numerical results agree with them to within 0.2% of the peak. The coupled case has no closed-form solution here, so it is studied through sweeps of the decay rate and the coupling coefficient. The work is written up as a technical report."
+   ],
+   "did": [
+    "Decay case: Damköhler number of 100, with a parameter study of the decay rate (0, 1, 5 and 10 per second) at t = 0.4 s.",
+    "Coupled case: the heat equation is solved first and its temperature is fed in as a source term; the coupling coefficient was varied (0, 1, 5 and 20) at t = 0.4 s.",
+    "Stability was checked for each case: the diffusion number is 0.0998 and the decay term needs γΔt ≤ 1, which holds with a large margin."
+   ],
+   "media": [
+    {
+     "file": "images/ftcs/d2_profiles.png",
+     "caption": "Decay case: concentration profiles (solid numerical, dashed analytical)",
+     "alt": "Decay case: concentration profiles (solid numerical, dashed analytical)"
+    },
+    {
+     "file": "images/ftcs/d2_gamma.png",
+     "caption": "Decay case: effect of the decay rate at t = 0.4 s",
+     "alt": "Decay case: effect of the decay rate at t = 0.4 s"
+    },
+    {
+     "file": "images/ftcs/d3_fields.png",
+     "caption": "Coupled case: temperature and concentration fields",
+     "alt": "Coupled case: temperature and concentration fields"
+    },
+    {
+     "file": "images/ftcs/d3_eta.png",
+     "caption": "Coupled case: effect of the coupling coefficient at t = 0.4 s",
+     "alt": "Coupled case: effect of the coupling coefficient at t = 0.4 s"
+    }
+   ],
+   "docs": [
+    [
+     "Diffusion equation report",
+     "documents/DIFFUSION_EQUATION_REPORT_corrected.pdf"
+    ]
+   ]
   },
   {
    "id": "crack",
@@ -291,9 +338,14 @@
     "OpenCV",
     "Python"
    ],
-   "summary": "A U-Net with four down-sampling and four up-sampling levels (32 to 512 filters) was trained for 50 epochs on about 350 thermal images to segment surface cracks. The predicted mask is thresholded and its boundary is drawn on the image through a GUI. A separate CNN classifier tells cracked from uncracked images.",
-   "bullets": [
-    "Validation Dice coefficient is 0.51 on the small dataset; a larger dataset is the next step."
+   "summary": "A U-Net that finds cracks in thermal images and draws their boundaries through a simple GUI.",
+   "intro": [
+    "The aim was to find and outline surface cracks in thermal images. A U-Net with four down-sampling and four up-sampling levels (32 to 512 filters) was trained for 50 epochs on about 350 thermal images. The predicted mask is thresholded and its boundary is drawn on the image through a GUI.",
+    "A separate CNN classifier tells cracked from uncracked images. The validation Dice coefficient is 0.51 on this small dataset, and a larger dataset is the next step."
+   ],
+   "did": [
+    "Built and trained the segmentation network in TensorFlow/Keras.",
+    "Wrote a GUI that loads an image, runs the model and saves the image with the crack boundary drawn in."
    ],
    "media": [
     {
@@ -307,84 +359,84 @@
      "alt": "Dice coefficient and loss over 50 epochs"
     }
    ],
-   "cover": "images/crack/strip.png",
-   "stats": [
-    [
-     "~350",
-     "thermal images used"
-    ],
-    [
-     "50",
-     "training epochs"
-    ],
-    [
-     "0.51",
-     "validation Dice"
-    ]
-   ],
-   "videos": []
+   "docs": []
   },
   {
-   "id": "vibration",
-   "title": "Foundation Vibration Models",
-   "role": "Python",
+   "id": "hinge",
+   "title": "Hinged Flap Dynamics: One-Fold and Two-Fold",
+   "role": "Torsional spring-damper models, Python",
    "dates": "Aug. 2026 - Nov. 2026",
    "tools": [
-    "Python"
+    "Python",
+    "NumPy",
+    "Matplotlib"
    ],
-   "summary": "Hinged flaps with one and two torsional hinges, a single mass-spring-damper and a 10-mass spring chain, built as groundwork for the Miura-ori work.",
-   "bullets": [
-    "Flap: A5 sheet, I = 1.833e-5 kg m^2, torsional spring k = 0.0525 N m/rad, damping ratio 0.05.",
-    "Mass-spring-damper: m = 1 kg, k = 40 N/m, c = 3 N s/m. Ten-mass chain with end forces solved in state-space form.",
-    "With the damping set to zero, forward Euler adds energy (about four times the starting value over 5 s); semi-implicit Euler keeps it within 0.4%."
+   "summary": "Torsional spring-damper models of a paper flap hinged once and twice, built as groundwork for the Miura-ori work.",
+   "intro": [
+    "A paper flap hinged along one edge behaves like a torsional spring-damper. I modelled a single flap, and then two flaps hinged one after the other, as groundwork for the Miura-ori work.",
+    "The flap is an A5 sheet with a moment of inertia of 1.833×10<sup>-5</sup> kg m², a torsional stiffness of 0.0525 N·m/rad and a damping ratio of 0.05, and a short push sets it moving."
+   ],
+   "did": [
+    "One hinge: fold angle, angular velocity and phase portrait of the damped response.",
+    "Two hinges: coupled equations of motion for the two hinge angles, with the response of each hinge and its phase portrait.",
+    "Energy check with the damping set to zero: forward Euler integration adds energy (about four times the starting value over 5 s), while semi-implicit Euler keeps it within 0.4%."
    ],
    "media": [
     {
-     "file": "images/vibration/two_fold_overlaid.png",
-     "caption": "Two-hinge flap: fold angle, angular velocity and phase portrait",
-     "alt": "Two-hinge flap: fold angle, angular velocity and phase portrait"
+     "file": "images/hinge/single_fold_plots.png",
+     "caption": "One-fold response",
+     "alt": "One-fold response"
     },
     {
-     "file": "images/vibration/single_fold_plots.png",
-     "caption": "One-hinge flap response",
-     "alt": "One-hinge flap response"
+     "file": "images/hinge/two_fold_overlaid.png",
+     "caption": "Two-fold response: fold angle, angular velocity and phase portrait",
+     "alt": "Two-fold response: fold angle, angular velocity and phase portrait"
     },
     {
-     "file": "images/vibration/Figure_4.png",
-     "caption": "Positions of the ten masses",
-     "alt": "Positions of the ten masses"
-    },
-    {
-     "file": "images/vibration/energy_check.png",
+     "file": "images/hinge/energy_check.png",
      "caption": "Energy check with zero damping (forward Euler)",
      "alt": "Energy check with zero damping (forward Euler)"
     }
    ],
-   "videos": [
+   "docs": []
+  },
+  {
+   "id": "massspring",
+   "title": "Mass-Spring-Damper Systems: Single Mass and Ten-Mass Chain",
+   "role": "State-space simulation, Python",
+   "dates": "Aug. 2026 - Nov. 2026",
+   "tools": [
+    "Python",
+    "NumPy",
+    "Matplotlib"
+   ],
+   "summary": "A single mass-spring-damper and a chain of ten coupled masses, solved in state-space form to study vibration and how a disturbance moves along a chain.",
+   "intro": [
+    "A single mass on a spring and damper is the simplest vibration model, and a chain of masses coupled by springs shows how a disturbance travels along a structure. I solved both in state-space form in Python.",
+    "The single mass has m = 1 kg, k = 40 N/m and c = 3 N s/m. The chain has ten equal masses joined by springs and dampers of the same values, with equal and opposite 10 N forces on the two end masses for the first 3 s."
+   ],
+   "did": [
+    "Single mass: position, velocity and phase portrait of the damped response.",
+    "Ten-mass chain: position, velocity and phase portrait of every mass, and the same curves overlaid, with the end forces switched off after 3 s."
+   ],
+   "media": [
     {
-     "file": "videos/two_fold_animation.mp4",
-     "caption": "Two-hinge flap"
+     "file": "images/massspring/Figure_1.png",
+     "caption": "Single mass-spring-damper: position, velocity and phase portrait",
+     "alt": "Single mass-spring-damper: position, velocity and phase portrait"
     },
     {
-     "file": "videos/mass_spring_chain.mp4",
-     "caption": "Ten-mass chain"
+     "file": "images/massspring/Figure_4.png",
+     "caption": "Ten-mass chain: positions of all masses",
+     "alt": "Ten-mass chain: positions of all masses"
+    },
+    {
+     "file": "images/massspring/Figure_5.png",
+     "caption": "Ten-mass chain: velocities of all masses",
+     "alt": "Ten-mass chain: velocities of all masses"
     }
    ],
-   "cover": "images/vibration/Figure_4.png",
-   "stats": [
-    [
-     "2",
-     "hinged flap models"
-    ],
-    [
-     "10",
-     "masses in the spring chain"
-    ],
-    [
-     "0.4%",
-     "energy drift with semi-implicit Euler"
-    ]
-   ]
+   "docs": []
   }
  ],
  "leadership": [
@@ -425,44 +477,6 @@
    "text": "Mentored first-year students through academic transition, course selection and campus integration."
   }
  ],
- "education": [
-  {
-   "what": "B.Tech, Civil and Infrastructure Engineering, IIT Jodhpur",
-   "score": "CPI 8.26 (current)",
-   "year": "2024 - 2028"
-  },
-  {
-   "what": "Class XII (MPC), Narayana Junior College",
-   "score": "97.8%",
-   "year": "2024"
-  },
-  {
-   "what": "Class X (CBSE), Bhashyam Blooms, Maheshwaram",
-   "score": "94.78%",
-   "year": "2022"
-  }
- ],
- "skills": {
-  "Structural and FEA": "ANSYS Workbench, ANSYS Mechanical, SpaceClaim, STAAD.Pro, finite element method",
-  "CAD": "SOLIDWORKS, AutoCAD, Fusion 360",
-  "Computation": "Python (NumPy, Matplotlib), C++, MATLAB, Maple; finite difference method, Von Neumann stability",
-  "Machine learning": "TensorFlow/Keras, OpenCV",
-  "Codes and standards": "IS 875 (Part 3)"
- },
- "contact": {
-  "phone": "+91 7386944091",
-  "email": "sriraghavachittanoori2@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/chittanoor-sri-raghava/",
-  "college_email": "b24ci1009@iitj.ac.in"
- },
- "never_show": [
-  "SRFP",
-  "the name of any supervisor or instructor",
-  "the college logo",
-  "Inter-IIT hockey",
-  "a GitHub link",
-  "invented photos or any claim not written in this file"
- ],
  "courses": [
   "Structural Analysis",
   "Mechanics of Solids",
@@ -479,5 +493,19 @@
   "Geoinformatics",
   "Probability, Statistics and Stochastic Processes",
   "Introduction to Machine Learning"
- ]
+ ],
+ "contact": {
+  "phone": "+91 7386944091",
+  "email": "sriraghavachittanoori2@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/chittanoor-sri-raghava/",
+  "college_email": "b24ci1009@iitj.ac.in"
+ },
+ "skills": {
+  "Structural analysis and FEA": "Finite element method, ANSYS Workbench, ANSYS Mechanical, SpaceClaim, STAAD.Pro, beam and line-element modelling, structural analysis of steel structures",
+  "CAD": "SOLIDWORKS, AutoCAD, Fusion 360",
+  "Programming and numerics": "Python (NumPy, Matplotlib), C++, MATLAB, Maple; finite difference method, Von Neumann stability, numerical integration (explicit and semi-implicit Euler), Lagrangian mechanics",
+  "Machine learning and vision": "TensorFlow/Keras, PyTorch, OpenCV, U-Net segmentation, computational modelling",
+  "Codes and standards": "IS 875 (Part 3), SAE SUPRA rules",
+  "Teamwork": "Team leadership, task allocation, technical documentation, bills of materials"
+ }
 }

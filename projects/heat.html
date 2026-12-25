@@ -1,7 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heat Equation Solver with the FTCS Method | Chittanoor Sri Raghava</title><meta name="description" content="Portfolio of Chittanoor Sri Raghava, Civil and Infrastructure Engineering, Indian Institute of Technology, Jodhpur.">
-<link rel="stylesheet" href="../assets/css/style.css"></head><body>
-<div class="bar"><div class="wrap"><a class="brand" href="../index.html">Chittanoor Sri Raghava</a><nav><a href="../index.html#about">About</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<meta name="color-scheme" content="light"><style>html{color-scheme:light}
+:root{--bg:#f6f8fb;--surface:#ffffff;--tint:#e9eff7;--ink:#14213d;--mut:#51627d;--rule:#d6dfeb;--acc:#2a5c93;--acc-soft:#e1eaf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font:700 17px Georgia,serif;color:var(--ink);text-decoration:none}
+.bar nav a{margin-left:22px;font-size:15px;color:var(--mut);text-decoration:none}.bar nav a:hover{color:var(--acc)}
+.hero{background:var(--tint);border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:72px;padding-bottom:64px}
+.kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 14px;font-weight:600}
+.hero h1{font:700 clamp(38px,6.4vw,66px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 18px;letter-spacing:-.015em}
+.hero p.sub{font-size:20px;line-height:1.55;color:var(--mut);margin:0 0 24px;max-width:640px}
+.hero .links a{margin-right:24px;font-size:16px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px}
+section.blk{padding:60px 0 0}
+h2{font:700 28px/1.2 Georgia,serif;margin:0 0 22px;color:var(--ink)}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--acc);margin-top:10px}
+h3{font:700 21px/1.3 Georgia,serif;margin:0}
+.col{max-width:700px}.col p{margin:0 0 14px}
+.plist .p{display:grid;grid-template-columns:54px 1fr;gap:6px 14px;padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.plist .p:first-child{border-top:1px solid var(--rule)}
+.plist .num{font:700 22px Georgia,serif;color:var(--acc);opacity:.8}
+.plist .p:hover h3{color:var(--acc)}
+.meta{font-size:14.5px;color:var(--mut);margin:4px 0 0}
+.plist p.sum{margin:10px 0 10px;max-width:700px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--acc-soft);color:var(--acc);border-radius:3px;padding:1px 9px;font-size:13px}
+.skills{display:grid;grid-template-columns:240px 1fr;gap:14px 28px;max-width:900px}.skills b{font-weight:600;color:var(--ink)}.skills span{color:var(--ink)}
+.courses{columns:3 250px;column-gap:36px;margin:0;padding:0;list-style:none}.courses li{padding:6px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;background:var(--tint)}.scroll{overflow-x:auto}
+.lead{font-size:19px}
+.phead{background:var(--tint);border-bottom:1px solid var(--rule)}.phead .wrap{padding-top:30px;padding-bottom:36px}
+.phead h1{font:700 clamp(30px,5vw,44px)/1.12 Georgia,serif;margin:12px 0 8px;max-width:820px}.phead .role{font-size:19px;color:var(--mut);margin:0}
+.back{font-size:15px;text-decoration:none}
+.pbody{max-width:760px;padding-top:12px}.pbody ul{padding-left:20px}.pbody li{margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:30px 26px}
+figure.f{margin:0}.frame{aspect-ratio:16/10;background:#fff;border:1px solid var(--rule);border-radius:3px;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+.frame img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.45}
+.docs a{display:inline-block;margin:0 22px 8px 0}
+footer{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0;font-size:14.5px;color:var(--mut)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr;gap:2px}.skills b{margin-top:14px}.bar nav a{margin-left:12px;font-size:14px}.plist .p{grid-template-columns:40px 1fr}.edu .row{grid-template-columns:1fr}.edu .score{text-align:left}}
+table.edu{width:auto;font-size:16px;border-collapse:collapse}table.edu th,table.edu td{border:none;background:none;padding:6px 36px 6px 0;text-align:left}
+table.edu th{font-weight:600;color:var(--mut);font-size:14px;padding-bottom:8px}table.edu td.sc{font-weight:600;color:var(--ink)}table.edu td.sc.main{font-size:19px;color:var(--acc);font-weight:700}
+@media(max-width:760px){table.edu{display:block;overflow-x:auto}}
+</style></head><body>
+<div class="bar"><div class="wrap"><a class="brand" href="../index.html">Chittanoor Sri Raghava</a><nav><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav></div></div>
 <div class="phead"><div class="wrap"><a class="back" href="../index.html#projects">← All projects</a><h1>Heat Equation Solver with the FTCS Method</h1><p class="role">Technical report and Python solvers</p><p class="meta">Aug. 2026 – Nov. 2026 · Python, NumPy, Matplotlib</p></div></div><main class="wrap"><section class="blk"><h2>Overview</h2><div class="pbody"><p>Five one-dimensional heat conduction cases were solved with the explicit Forward Time Central Space scheme. The first is pure diffusion; each later case adds one physical effect: heat-flux boundaries, linear convection, nonlinear convection and a temperature-dependent resistance.</p><p>All cases share one grid (a 1 m rod, 1000 nodes, a time step of 10<sup>-5</sup> s and a diffusion number of 0.0998 against a limit of 0.5), so the effect of each change can be compared directly. The work is written up as a technical report.</p></div></section><section class="blk"><h2>Work and results</h2><div class="pbody"><ul><li>Pure diffusion is compared with the analytical solution and agrees to within 0.2% of the peak; the largest late-time difference is at the fixed-temperature ends, where the analytical solution assumes an infinite rod.</li><li>Linear convection is stable because the update coefficients stay positive (r ≥ c). The nonlinear case is stable only near a velocity of 0.025, about eighty times lower than the linear case.</li><li>The temperature-dependent resistance case was kept stable by limiting the peak temperature, with effective diffusion and convection numbers checked at the hottest point.</li></ul></div><div class="scroll" style="margin-top:18px"><table><tr><th>Case</th><th>Physics added</th></tr><tr><td>1</td><td>Pure diffusion, fixed-temperature ends, analytical comparison</td></tr><tr><td>2</td><td>Prescribed heat flux at the ends</td></tr><tr><td>3</td><td>Linear convection (Peclet number 200)</td></tr><tr><td>4</td><td>Nonlinear convection, velocity times gradient squared</td></tr><tr><td>5</td><td>Temperature-dependent resistance</td></tr></table></div></section><section class="blk"><h2>Figures</h2><div class="grid"><figure class="f"><div class="frame"><img src="../assets/images/ftcs/h1_profiles.png" alt="Case 1: temperature profiles (solid numerical, dashed analytical)" loading="lazy"></div><figcaption>Case 1: temperature profiles (solid numerical, dashed analytical)</figcaption></figure><figure class="f"><div class="frame"><img src="../assets/images/ftcs/h1_error.png" alt="Case 1: absolute error" loading="lazy"></div><figcaption>Case 1: absolute error</figcaption></figure><figure class="f"><div class="frame"><img src="../assets/images/ftcs/h3_surface.png" alt="Case 3: temperature surface with linear convection" loading="lazy"></div><figcaption>Case 3: temperature surface with linear convection</figcaption></figure><figure class="f"><div class="frame"><img src="../assets/images/ftcs/h5_profiles.png" alt="Case 5: profiles with temperature-dependent resistance" loading="lazy"></div><figcaption>Case 5: profiles with temperature-dependent resistance</figcaption></figure></div></section><section class="blk"><h2>Documents</h2><p class="docs"><a href="../assets/documents/HEAT_EQUATION_REPORT_corrected.pdf">Heat equation report (PDF)</a></p></section></main>
 <footer><div class="wrap">Chittanoor Sri Raghava · Indian Institute of Technology, Jodhpur</div></footer></body></html>
